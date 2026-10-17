@@ -35,7 +35,7 @@ const Header = () => {
 								className="w-6 h-6"
 							/>
 							<h1 className="text-sm font-bold text-foreground">
-								QuantumData AI <span className="text-muted-foreground font-light ml-2">Tinkerers</span>
+								DatAI <span className="text-muted-foreground font-light ml-2">Tinkerers</span>
 							</h1>
 						</div>
 					</a>

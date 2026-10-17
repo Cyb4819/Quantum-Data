@@ -24,8 +24,8 @@ export function AddDatabaseDialog() {
     host: "localhost",
     port: "3306",
     user: "root",
-    password: "1234",
-    database: "bikestore",
+    password: "vansh4542",
+    database: "customers",
   });
   const [isConnecting, setIsConnecting] = useState(false);
 
@@ -38,8 +38,8 @@ export function AddDatabaseDialog() {
         host: "localhost",
         port: "3306",
         user: "root",
-        password: "1234",
-        database: "bikestore",
+        password: "vansh4542",
+        database: "customers",
       });
     }
   };
@@ -47,16 +47,6 @@ export function AddDatabaseDialog() {
   const handleDatabaseSelect = (dbType: string) => {
     setSelectedDBType(dbType);
     setConnectionMessage("");
-    if (dbType === "mongodb") {
-      setFormData((prev) => ({ ...prev, database: "" }));
-    } else if (dbType === "postgresql") {
-      setFormData((prev) => ({
-        ...prev,
-        port: "5432",
-        user: "postgres",
-        database: "postgres",
-      }));
-    }
   };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -68,12 +58,12 @@ export function AddDatabaseDialog() {
   };
 
   const handleConnect = async () => {
-    const isMongo = selectedDBType === "mongodb";
-    const isPostgres = selectedDBType === "postgresql";
     if (
       !selectedDBType ||
-      (!isMongo && (!formData.host || !formData.port || !formData.user)) ||
-      (!isMongo && !formData.database)
+      !formData.host ||
+      !formData.port ||
+      !formData.user ||
+      !formData.database
     ) {
       setConnectionMessage("❌ Please fill in all required fields");
       return;
@@ -82,26 +72,16 @@ export function AddDatabaseDialog() {
     setIsConnecting(true);
     setConnectionMessage("🔄 Testing connection...");
 
-    const config = isMongo
-      ? { db_type: "mongodb", database: formData.database }
-      : isPostgres
-        ? {
-            db_type: "postgresql",
-            host: formData.host,
-            port: parseInt(formData.port, 10),
-            user: formData.user,
-            password: formData.password,
-            database: formData.database,
-          }
-      : {
-          type: selectedDBType,
-          url: `jdbc:mysql://${formData.host}:${formData.port}/${formData.database}`,
-          username: formData.user,
-          password: formData.password,
-        };
+    // This matches DBConnectionConfig exactly
+    const config = {
+      type: selectedDBType,
+      url: `jdbc:mysql://${formData.host}:${formData.port}/${formData.database}`,
+      username: formData.user,
+      password: formData.password,
+    };
 
     try {
-      const response = await fetch("/api/db/connect", {
+      const response = await fetch("http://localhost:8081/api/db/connect", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -112,16 +92,14 @@ export function AddDatabaseDialog() {
       const result = await response.json();
 
       if (!response.ok) {
-        throw new Error(
-          result.detail || result.message || "Unable to connect to database",
-        );
+        throw new Error(result.message || "Unable to connect to database");
       }
 
       // Keep the UI/store representation separate from the backend DTO
       const selectedConfig = {
         dbType: selectedDBType,
-        host: isMongo ? "MongoDB Atlas" : formData.host,
-        port: isMongo ? 27017 : parseInt(formData.port, 10),
+        host: formData.host,
+        port: parseInt(formData.port, 10),
         user: formData.user,
         password: formData.password,
         database: formData.database,
@@ -181,9 +159,9 @@ export function AddDatabaseDialog() {
           <div className="md:w-1/2 border-r pr-4 space-y-2">
             {/* Postgres */}
             <Button
-              variant={selectedDBType === "postgresql" ? "default" : "ghost"}
+              variant={selectedDBType === "postgres" ? "default" : "ghost"}
               className="w-full justify-start py-4"
-              onClick={() => handleDatabaseSelect("postgresql")}
+              onClick={() => handleDatabaseSelect("postgres")}
             >
               <Image
                 src="/postgres.svg"
@@ -193,7 +171,7 @@ export function AddDatabaseDialog() {
                 className="mr-2"
               />
               Postgres
-              {selectedDatabase?.dbType === "postgresql" && (
+              {selectedDatabase?.dbType === "postgres" && (
                 <span className="text-xs ml-auto text-green-400">
                   ✓ Connected
                 </span>
@@ -265,9 +243,9 @@ export function AddDatabaseDialog() {
 
             {/* Mongo */}
             <Button
-              variant={selectedDBType === "mongodb" ? "default" : "ghost"}
+              variant={selectedDBType === "mongo" ? "default" : "ghost"}
               className="w-full justify-start py-4"
-              onClick={() => handleDatabaseSelect("mongodb")}
+              onClick={() => handleDatabaseSelect("mongo")}
             >
               <Image
                 src="/mongo.svg"
@@ -277,7 +255,7 @@ export function AddDatabaseDialog() {
                 className="mr-2"
               />
               Mongo
-              {selectedDatabase?.dbType === "mongodb" && (
+              {selectedDatabase?.dbType === "mongo" && (
                 <span className="text-xs ml-auto text-green-400">
                   ✓ Connected
                 </span>
@@ -400,7 +378,7 @@ export function AddDatabaseDialog() {
                     />
                   </div>
                   <div>
-                    <label className="text-xs font-semibold">Database (optional)</label>
+                    <label className="text-xs font-semibold">Database</label>
                     <Input
                       name="database"
                       value={formData.database}
@@ -411,43 +389,6 @@ export function AddDatabaseDialog() {
                   </div>
                 </div>
               </>
-            ) : selectedDBType === "postgresql" ? (
-              <>
-                <h2 className="text-sm font-bold">PostgreSQL Connection</h2>
-                <div className="space-y-3">
-                  {(["host", "port", "user", "password", "database"] as const).map((field) => (
-                    <div key={field}>
-                      <label className="text-xs font-semibold capitalize">{field}</label>
-                      <Input
-                        name={field}
-                        type={field === "password" ? "password" : "text"}
-                        value={formData[field]}
-                        onChange={handleInputChange}
-                        className="text-xs mt-1"
-                      />
-                    </div>
-                  ))}
-                </div>
-              </>
-            ) : selectedDBType === "mongodb" ? (
-              <>
-                <h2 className="text-sm font-bold">MongoDB Connection</h2>
-                <div className="space-y-3">
-                  <div>
-                    <label className="text-xs font-semibold">Database</label>
-                    <Input
-                      name="database"
-                      value={formData.database}
-                      onChange={handleInputChange}
-                      placeholder="Quantum-Data"
-                      className="text-xs mt-1"
-                    />
-                  </div>
-                  <p className="text-xs text-muted-foreground">
-                    Uses the configured MONGODB_URI from the backend environment.
-                  </p>
-                </div>
-              </>
             ) : (
               <>
                 <h2 className="text-sm font-bold">
@@ -455,7 +396,7 @@ export function AddDatabaseDialog() {
                 </h2>
                 <p className="text-sm text-muted-foreground">
                   Support for {selectedDBType} is coming soon. For now, only
-                  MySQL, MongoDB and PostgreSQL is fully supported.
+                  MySQL is fully supported.
                 </p>
               </>
             )}
@@ -467,7 +408,7 @@ export function AddDatabaseDialog() {
           <Button variant="outline" onClick={() => onOpenChange(false)}>
             Close
           </Button>
-          {(selectedDBType === "mysql" || selectedDBType === "mongodb" || selectedDBType === "postgresql") && (
+          {selectedDBType === "mysql" && (
             <Button onClick={handleConnect} disabled={isConnecting}>
               {isConnecting ? "Testing..." : "Connect Database"}
             </Button>

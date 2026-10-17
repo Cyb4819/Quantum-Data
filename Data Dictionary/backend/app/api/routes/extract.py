@@ -1,6 +1,4 @@
-from fastapi import APIRouter, HTTPException, Request
-import os
-from urllib.parse import quote
+from fastapi import APIRouter, HTTPException
 from app.extractors.schema_extractor import SchemaExtractor
 from app.core.errors import ConnectorError, ExtractionError
 from app.config import settings
@@ -13,7 +11,7 @@ router = APIRouter()
 
 @router.get("/all", response_model=ExtractResponse)
 @limiter.limit(f"{settings.RATE_LIMIT_UNAUTHENTICATED}/minute")
-async def extract_all(request: Request):
+async def extract_all(request):
     try:
         logger.info("Schema extraction started (PostgreSQL)")
         from app.connectors.postgresql import PostgresConnector
@@ -42,20 +40,14 @@ async def extract_all(request: Request):
 
 @router.post("/connect", response_model=ExtractResponse)
 @limiter.limit(f"{settings.RATE_LIMIT_UNAUTHENTICATED}/minute")
-async def extract_with_connection(
-    request: Request, conn_req: DatabaseConnectionRequest
-):
+async def extract_with_connection(request, conn_req: DatabaseConnectionRequest):
     try:
         logger.info(f"Schema extraction started ({conn_req.db_type})")
 
         if conn_req.db_type == "postgresql":
             from app.connectors.postgresql import PostgresConnector
 
-            if conn_req.uri:
-                dsn = conn_req.uri
-            else:
-                dsn = _postgres_dsn(conn_req)
-            connector = PostgresConnector(dsn=dsn)
+            connector = PostgresConnector(dsn=conn_req.database)
         elif conn_req.db_type == "mysql":
             from app.connectors.mysql import MySQLConnector
 
@@ -64,13 +56,6 @@ async def extract_with_connection(
                 port=conn_req.port,
                 user=conn_req.user,
                 password=conn_req.password,
-                database=conn_req.database,
-            )
-        elif conn_req.db_type == "mongodb":
-            from app.connectors.mongodb import MongoDBConnector
-
-            connector = MongoDBConnector(
-                uri=conn_req.uri,
                 database=conn_req.database,
             )
         else:
@@ -87,17 +72,3 @@ async def extract_with_connection(
     except Exception as e:
         logger.error(f"Error: {str(e)}", exc_info=True)
         raise HTTPException(status_code=500, detail="Internal server error")
-
-
-def _postgres_dsn(conn_req: DatabaseConnectionRequest) -> str:
-    host = conn_req.host or "localhost"
-    port = conn_req.port or settings.POSTGRES_PORT or int(os.getenv("PostgreSQL_PORT", "5432"))
-    user = quote(conn_req.user or "postgres", safe="")
-    password = quote(
-        conn_req.password
-        or settings.POSTGRES_PASSWORD
-        or os.getenv("PostgreSQL_PASSWORD", ""),
-        safe="",
-    )
-    database = conn_req.database or settings.POSTGRES_DB or "postgres"
-    return f"postgresql://{user}:{password}@{host}:{port}/{database}"

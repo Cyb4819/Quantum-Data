@@ -26,9 +26,8 @@ class QualityResponse(BaseModel):
 
 class DatabaseConnectionRequest(BaseModel):
     db_type: str = Field(
-        ..., description="Database type: postgresql, mysql, mongodb, snowflake, sqlserver"
+        ..., description="Database type: postgresql, mysql, snowflake, sqlserver"
     )
-    uri: Optional[str] = None
     host: Optional[str] = None
     port: Optional[int] = None
     user: Optional[str] = None
@@ -37,7 +36,7 @@ class DatabaseConnectionRequest(BaseModel):
 
     @validator("db_type")
     def validate_db_type(cls, v):
-        allowed = ["postgresql", "mysql", "mongodb", "snowflake", "sqlserver"]
+        allowed = ["postgresql", "mysql", "snowflake", "sqlserver"]
         if v.lower() not in allowed:
             raise ValueError(f"db_type must be one of {allowed}")
         return v.lower()

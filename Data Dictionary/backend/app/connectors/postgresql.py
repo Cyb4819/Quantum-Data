@@ -3,9 +3,6 @@ try:
 except Exception:
     asyncpg = None
 
-from datetime import date, datetime
-from decimal import Decimal
-
 from app.connectors.base import BaseConnector
 from app.core.errors import ConnectorError
 from app.config import settings
@@ -58,23 +55,5 @@ class PostgresConnector(BaseConnector):
         async with self.pool.acquire() as conn:
             q = f"SELECT * FROM {table_name} LIMIT $1"
             rows = await conn.fetch(q, limit)
-            return [self._json_safe(dict(r)) for r in rows]
-
-    async def execute_sql(self, sql: str):
-        if not self._available or not self.pool:
-            raise ConnectorError("PostgresConnector not connected")
-        if not sql.strip().lower().startswith("select"):
-            raise ConnectorError("Only SELECT queries are allowed")
-        async with self.pool.acquire() as conn:
-            rows = await conn.fetch(sql)
-            return [self._json_safe(dict(row)) for row in rows]
-
-    @classmethod
-    def _json_safe(cls, value):
-        if isinstance(value, dict):
-            return {key: cls._json_safe(item) for key, item in value.items()}
-        if isinstance(value, list):
-            return [cls._json_safe(item) for item in value]
-        if isinstance(value, (datetime, date, Decimal)):
-            return str(value)
-        return value
+            # convert to list of dicts
+            return [dict(r) for r in rows]

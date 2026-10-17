@@ -46,4 +46,5 @@ __pycache__/
 .venv
 /__pycache__/
 /backend/*.pyc
+.env.example
 /backend/.venv/

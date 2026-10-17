@@ -48,53 +48,7 @@ class LangChainPipeline:
         Database schema:
         {schema}
         
-        Conversation and latest user question:
+        User question:
         {user_message}
 """
-        return await self.groq.generate_summary(prompt)
-
-    async def analyze_mongodb_request(self, schema, user_message):
-        prompt = f"""
-        You are a MongoDB data assistant. Return ONLY valid JSON.
-        Determine whether the user asks for SCHEMA, QUERY, or MIXED information.
-        For QUERY or MIXED, identify a collection from the schema and create a MongoDB filter.
-        Use an empty filter for requests to list records. Preserve exact email values.
-        Return this shape:
-        {{
-            "intent": "SCHEMA | QUERY | MIXED",
-            "collection": null,
-            "filter": {{}},
-            "projection": null,
-            "limit": 100,
-            "response": "brief answer"
-        }}
-
-        Schema:
-        {schema}
-
-        Conversation and latest user question:
-        {user_message}
-        """
-        return await self.groq.generate_summary(prompt)
-
-    async def analyze_postgresql_request(self, schema, user_message):
-        prompt = f"""
-        You are a PostgreSQL data assistant. Return ONLY valid JSON.
-        Determine whether the user wants SCHEMA, QUERY, or MIXED information.
-        For QUERY or MIXED, generate a safe SELECT query using ONLY the exact table
-        and column names present in the schema. Never invent names such as people.
-        For SCHEMA, sql must be null.
-        Return this shape:
-        {{
-            "intent": "SCHEMA | QUERY | MIXED",
-            "sql": null,
-            "response": "brief answer"
-        }}
-
-        PostgreSQL schema:
-        {schema}
-
-        Conversation and latest user question:
-        {user_message}
-        """
         return await self.groq.generate_summary(prompt)

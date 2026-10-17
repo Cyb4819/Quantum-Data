@@ -27,11 +27,8 @@ class Settings(BaseSettings):
     MYSQL_PASSWORD: Optional[str] = None
     MYSQL_DB: Optional[str] = None
 
-    MONGODB_URI: Optional[str] = None
-    MONGODB_DB: Optional[str] = None
-
     GROQ_API_KEY: Optional[str] = None
-    MODEL_NAME: str = "openai/gpt-oss-120b"
+    MODEL_NAME: str = "openai/gpt-oss-20b"
 
     RATE_LIMIT_ENABLED: bool = True
     RATE_LIMIT_UNAUTHENTICATED: int = 10

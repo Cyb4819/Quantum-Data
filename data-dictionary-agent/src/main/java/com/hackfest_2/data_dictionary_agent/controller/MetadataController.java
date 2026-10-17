@@ -15,8 +15,8 @@ public class MetadataController {
   }
 
   @PostMapping("/extract")
-  public List<Map<String, Object>> extractMetadata(
-      @RequestBody List<Map<String, String>> sources) throws Exception {
+  public List<Map<String, Object>> extractMetadata(@RequestBody List<Map<String, String>> sources) {
+
     return metadataService.extractFromMultipleSources(sources);
   }
 }
