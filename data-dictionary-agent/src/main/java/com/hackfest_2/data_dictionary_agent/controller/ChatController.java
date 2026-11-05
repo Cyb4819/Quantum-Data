@@ -44,12 +44,21 @@ public class ChatController {
   @ExceptionHandler(RestClientResponseException.class)
   public ResponseEntity<Map<String, String>> handleLlmError(
       RestClientResponseException exception) {
-    boolean rateLimited = exception.getStatusCode().value() == 429;
-    String message =
-        rateLimited
-            ? "AI provider rate limit reached. Please wait and try again."
-            : "AI provider request failed.";
-    return ResponseEntity.status(rateLimited ? 429 : 502).body(Map.of("error", message));
+    int status = exception.getStatusCode().value();
+    if (status == 429) {
+      return ResponseEntity.status(429)
+          .body(Map.of("error", "AI provider rate limit reached. Please wait and try again."));
+    }
+    if (exception.getStatusCode().is4xxClientError()
+        || exception.getStatusCode().is5xxServerError()) {
+      String details = exception.getResponseBodyAsString();
+      String message =
+          details.isBlank()
+              ? "AI analysis failed (HTTP " + status + ")."
+              : "AI analysis failed (HTTP " + status + "): " + details;
+      return ResponseEntity.status(status).body(Map.of("error", message));
+    }
+    return ResponseEntity.status(502).body(Map.of("error", "AI provider request failed."));
   }
 
   private Map<String, Object> schemaResponse(LLMQueryResponse llm) {

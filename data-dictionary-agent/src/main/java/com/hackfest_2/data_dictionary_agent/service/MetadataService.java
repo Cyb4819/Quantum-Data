@@ -52,25 +52,38 @@ public class MetadataService {
     List<Map<String, Object>> tablesList = new ArrayList<>();
 
     try (Connection connection = dbService.connectJdbc(config)) {
+      boolean postgresql =
+          "postgresql".equalsIgnoreCase(config.getType())
+              || "postgres".equalsIgnoreCase(config.getType());
       String catalog = connection.getCatalog();
+      String schema = postgresql ? connection.getSchema() : null;
       DatabaseMetaData metaData = connection.getMetaData();
 
-      try (ResultSet tables = metaData.getTables(catalog, null, "%", new String[] {"TABLE"})) {
+      try (ResultSet tables = metaData.getTables(catalog, schema, "%", new String[] {"TABLE"})) {
         while (tables.next()) {
           String tableName = tables.getString("TABLE_NAME");
+          String tableSchema = tables.getString("TABLE_SCHEM");
           Map<String, Object> tableData = new HashMap<>();
           tableData.put("tableName", tableName);
           tableData.put("tableType", tables.getString("TABLE_TYPE"));
+          if (postgresql && tableSchema != null) {
+            tableData.put("schemaName", tableSchema);
+          }
 
           try (Statement statement = connection.createStatement();
               ResultSet rowCount =
-                  statement.executeQuery("select count(*) from " + quoteIdentifier(metaData, tableName))) {
+                  statement.executeQuery(
+                      "select count(*) from "
+                          + (postgresql && tableSchema != null
+                              ? quoteIdentifier(metaData, tableSchema) + "."
+                              : "")
+                          + quoteIdentifier(metaData, tableName))) {
             rowCount.next();
             tableData.put("rowCount", rowCount.getLong(1));
           }
 
           Set<String> uniqueColumnNames = new HashSet<>();
-          try (ResultSet indexes = metaData.getIndexInfo(catalog, null, tableName, true, false)) {
+          try (ResultSet indexes = metaData.getIndexInfo(catalog, schema, tableName, true, false)) {
             while (indexes.next()) {
               String column = indexes.getString("COLUMN_NAME");
               if (column != null) {
@@ -80,7 +93,7 @@ public class MetadataService {
           }
 
           List<Map<String, Object>> columnList = new ArrayList<>();
-          try (ResultSet columns = metaData.getColumns(catalog, null, tableName, null)) {
+          try (ResultSet columns = metaData.getColumns(catalog, schema, tableName, null)) {
             while (columns.next()) {
               Map<String, Object> columnData = new HashMap<>();
               String columnName = columns.getString("COLUMN_NAME");
@@ -100,7 +113,7 @@ public class MetadataService {
           tableData.put("columns", columnList);
 
           List<String> primaryKeys = new ArrayList<>();
-          try (ResultSet keys = metaData.getPrimaryKeys(catalog, null, tableName)) {
+          try (ResultSet keys = metaData.getPrimaryKeys(catalog, schema, tableName)) {
             while (keys.next()) {
               primaryKeys.add(keys.getString("COLUMN_NAME"));
             }
@@ -108,7 +121,7 @@ public class MetadataService {
           tableData.put("primaryKeys", primaryKeys);
 
           List<Map<String, String>> foreignKeys = new ArrayList<>();
-          try (ResultSet keys = metaData.getImportedKeys(catalog, null, tableName)) {
+          try (ResultSet keys = metaData.getImportedKeys(catalog, schema, tableName)) {
             while (keys.next()) {
               Map<String, String> fkData = new HashMap<>();
               fkData.put("fkColumn", keys.getString("FKCOLUMN_NAME"));

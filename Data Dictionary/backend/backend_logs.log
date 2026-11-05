@@ -1,0 +1,55 @@
+2026-11-03 21:36:32.431 | DEBUG    | app.ai.groq_client:generate_summary:14 - GroqClient.generate_summary called
+2026-11-03 21:37:09.358 | DEBUG    | app.ai.groq_client:generate_summary:14 - GroqClient.generate_summary called
+2026-11-03 21:37:18.964 | DEBUG    | app.ai.groq_client:generate_summary:14 - GroqClient.generate_summary called
+2026-11-03 21:38:12.876 | DEBUG    | app.ai.groq_client:generate_summary:14 - GroqClient.generate_summary called
+2026-11-03 21:40:50.756 | DEBUG    | app.ai.groq_client:generate_summary:14 - GroqClient.generate_summary called
+2026-11-03 21:41:20.970 | DEBUG    | app.ai.groq_client:generate_summary:14 - GroqClient.generate_summary called
+2026-11-03 21:44:28.874 | DEBUG    | app.ai.groq_client:generate_summary:14 - GroqClient.generate_summary called
+2026-11-03 21:44:59.582 | DEBUG    | app.ai.groq_client:generate_summary:14 - GroqClient.generate_summary called
+2026-11-03 21:45:10.425 | DEBUG    | app.ai.groq_client:generate_summary:14 - GroqClient.generate_summary called
+2026-11-03 21:46:14.010 | DEBUG    | app.ai.groq_client:generate_summary:14 - GroqClient.generate_summary called
+2026-11-03 21:48:24.099 | DEBUG    | app.ai.groq_client:generate_summary:14 - GroqClient.generate_summary called
+2026-11-03 21:58:34.982 | DEBUG    | app.ai.groq_client:generate_summary:14 - GroqClient.generate_summary called
+2026-11-03 21:59:54.119 | DEBUG    | app.ai.groq_client:generate_summary:14 - GroqClient.generate_summary called
+2026-11-03 21:59:55.832 | ERROR    | app.ai.groq_client:generate_summary:75 - Groq API error: %s %s
+2026-11-03 21:59:58.075 | DEBUG    | app.ai.groq_client:generate_summary:14 - GroqClient.generate_summary called
+2026-11-03 22:00:36.110 | DEBUG    | app.ai.groq_client:generate_summary:14 - GroqClient.generate_summary called
+2026-11-03 22:01:12.490 | DEBUG    | app.ai.groq_client:generate_summary:14 - GroqClient.generate_summary called
+2026-11-03 22:05:50.021 | DEBUG    | app.ai.groq_client:generate_summary:14 - GroqClient.generate_summary called
+2026-11-03 22:06:08.700 | DEBUG    | app.ai.groq_client:generate_summary:14 - GroqClient.generate_summary called
+2026-11-03 22:06:44.065 | DEBUG    | app.ai.groq_client:generate_summary:14 - GroqClient.generate_summary called
+2026-11-03 22:06:52.758 | DEBUG    | app.ai.groq_client:generate_summary:14 - GroqClient.generate_summary called
+2026-11-03 22:07:09.450 | DEBUG    | app.ai.groq_client:generate_summary:14 - GroqClient.generate_summary called
+2026-11-03 22:07:20.579 | DEBUG    | app.ai.groq_client:generate_summary:14 - GroqClient.generate_summary called
+2026-11-03 22:07:21.271 | ERROR    | app.ai.groq_client:generate_summary:75 - Groq API request failed with status 429
+2026-11-03 22:30:09.492 | DEBUG    | app.ai.groq_client:generate_summary:14 - GroqClient.generate_summary called
+2026-11-03 22:30:12.208 | ERROR    | app.ai.groq_client:generate_summary:77 - Groq API error: 401 {"error":{"message":"Invalid API Key","type":"invalid_request_error","code":"invalid_api_key"}}
+
+2026-11-03 22:31:30.727 | DEBUG    | app.ai.groq_client:generate_summary:14 - GroqClient.generate_summary called
+2026-11-03 22:35:57.797 | DEBUG    | app.ai.groq_client:generate_summary:14 - GroqClient.generate_summary called
+2026-11-03 22:36:21.431 | DEBUG    | app.ai.groq_client:generate_summary:14 - GroqClient.generate_summary called
+2026-11-03 22:38:52.448 | DEBUG    | app.ai.groq_client:generate_summary:14 - GroqClient.generate_summary called
+2026-11-03 22:39:04.431 | DEBUG    | app.ai.groq_client:generate_summary:14 - GroqClient.generate_summary called
+2026-11-03 22:39:56.743 | DEBUG    | app.ai.groq_client:generate_summary:14 - GroqClient.generate_summary called
+2026-11-03 22:42:18.093 | DEBUG    | app.ai.groq_client:generate_summary:14 - GroqClient.generate_summary called
+2026-11-03 22:42:38.457 | DEBUG    | app.ai.groq_client:generate_summary:14 - GroqClient.generate_summary called
+2026-11-03 22:50:01.828 | DEBUG    | app.ai.groq_client:generate_summary:14 - GroqClient.generate_summary called
+2026-11-03 22:50:24.764 | DEBUG    | app.ai.groq_client:generate_summary:14 - GroqClient.generate_summary called
+2026-11-03 22:50:34.729 | DEBUG    | app.ai.groq_client:generate_summary:14 - GroqClient.generate_summary called
+2026-11-03 22:51:04.612 | DEBUG    | app.ai.groq_client:generate_summary:14 - GroqClient.generate_summary called
+2026-11-03 22:55:14.580 | DEBUG    | app.ai.groq_client:generate_summary:14 - GroqClient.generate_summary called
+2026-11-03 22:55:45.704 | DEBUG    | app.ai.groq_client:generate_summary:14 - GroqClient.generate_summary called
+2026-11-03 23:00:47.063 | DEBUG    | app.ai.groq_client:generate_summary:14 - GroqClient.generate_summary called
+2026-11-03 23:03:55.053 | DEBUG    | app.ai.groq_client:generate_summary:14 - GroqClient.generate_summary called
+2026-11-03 23:05:08.103 | DEBUG    | app.ai.groq_client:generate_summary:14 - GroqClient.generate_summary called
+2026-11-03 23:06:37.420 | DEBUG    | app.ai.groq_client:generate_summary:14 - GroqClient.generate_summary called
+2026-11-03 23:09:10.400 | DEBUG    | app.ai.groq_client:generate_summary:14 - GroqClient.generate_summary called
+2026-11-03 23:15:55.906 | DEBUG    | app.ai.groq_client:generate_summary:14 - GroqClient.generate_summary called
+2026-11-03 23:16:19.327 | DEBUG    | app.ai.groq_client:generate_summary:14 - GroqClient.generate_summary called
+2026-11-03 23:20:42.285 | DEBUG    | app.ai.groq_client:generate_summary:14 - GroqClient.generate_summary called
+2026-11-05 23:24:22.966 | DEBUG    | app.ai.groq_client:generate_summary:14 - GroqClient.generate_summary called
+2026-11-05 23:26:04.912 | DEBUG    | app.ai.groq_client:generate_summary:14 - GroqClient.generate_summary called
+2026-11-05 23:26:28.823 | DEBUG    | app.ai.groq_client:generate_summary:14 - GroqClient.generate_summary called
+2026-11-05 23:29:11.322 | DEBUG    | app.ai.groq_client:generate_summary:14 - GroqClient.generate_summary called
+2026-11-05 23:29:24.950 | DEBUG    | app.ai.groq_client:generate_summary:14 - GroqClient.generate_summary called
+2026-11-05 23:29:42.865 | DEBUG    | app.ai.groq_client:generate_summary:14 - GroqClient.generate_summary called

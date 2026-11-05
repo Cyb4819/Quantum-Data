@@ -51,14 +51,15 @@ class LangChainPipeline:
         Conversation and latest user question:
         {user_message}
 """
-        return await self.groq.generate_summary(prompt)
+        return await self.groq.generate_summary(prompt, json_mode=True)
 
     async def analyze_mongodb_request(self, schema, user_message):
         prompt = f"""
         You are a MongoDB data assistant. Return ONLY valid JSON.
         Determine whether the user asks for SCHEMA, QUERY, or MIXED information.
         For QUERY or MIXED, identify a collection from the schema and create a MongoDB filter.
-        Use an empty filter for requests to list records. Preserve exact email values.
+        Use an empty filter only for an explicit list-all request. Filter by the exact
+        name or email in the latest user request; do not infer values from older turns.
         Return this shape:
         {{
             "intent": "SCHEMA | QUERY | MIXED",
@@ -75,7 +76,7 @@ class LangChainPipeline:
         Conversation and latest user question:
         {user_message}
         """
-        return await self.groq.generate_summary(prompt)
+        return await self.groq.generate_summary(prompt, json_mode=True)
 
     async def analyze_postgresql_request(self, schema, user_message):
         prompt = f"""
@@ -97,4 +98,4 @@ class LangChainPipeline:
         Conversation and latest user question:
         {user_message}
         """
-        return await self.groq.generate_summary(prompt)
+        return await self.groq.generate_summary(prompt, json_mode=True)
