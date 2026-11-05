@@ -10,7 +10,7 @@ class GroqClient:
         self.api_key = api_key or settings.GROQ_API_KEY
         self.model = getattr(settings, "MODEL_NAME", "groq-small")
 
-    async def generate_summary(self, text: str) -> str:
+    async def generate_summary(self, text: str, json_mode: bool = False) -> str:
         logger.debug("GroqClient.generate_summary called")
         if not self.api_key:
             logger.warning("GROQ_API_KEY not configured — using local stub summary")
@@ -65,6 +65,8 @@ class GroqClient:
             "messages": [{"role": "user", "content": text}],
             "temperature": 0.7,
         }
+        if json_mode:
+            payload["response_format"] = {"type": "json_object"}
 
         try:
             async with httpx.AsyncClient(timeout=30.0) as client:
@@ -72,7 +74,7 @@ class GroqClient:
                 try:
                     resp.raise_for_status()
                 except httpx.HTTPStatusError:
-                    logger.error("Groq API error: %s %s", resp.status_code, resp.text)
+                    logger.error("Groq API error: {} {}", resp.status_code, resp.text)
                     raise
                 data = resp.json()
                 choices = data.get("choices")
