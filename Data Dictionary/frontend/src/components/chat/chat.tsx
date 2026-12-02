@@ -158,7 +158,7 @@ export default function Chat({ initialMessages, id }: ChatProps) {
   ];
 
   return (
-    <div className="flex flex-col w-full max-w-3xl h-full mx-auto">
+    <div className="flex flex-col w-full max-w-3xl h-full mx-auto bg-background text-foreground">
       {messages.length === 0 ? (
         <>
           <Header />
@@ -174,7 +174,7 @@ export default function Chat({ initialMessages, id }: ChatProps) {
               </p>
             </div>
             {/* Bottom section: avatar, text and input */}
-            <div className="w-full px-4 py-4 shadow-md rounded-lg bg-zinc-50">
+            <div className="w-full px-4 py-4 rounded-2xl bg-card border border-border">
               <div className="flex items-center gap-4 mb-4">
                 <Avatar className="w-6 h-6">
                   <AvatarImage src="/black_logo.svg" alt="datai Logo" />

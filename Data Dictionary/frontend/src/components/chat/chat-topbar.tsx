@@ -35,8 +35,8 @@ export default function ChatTopbar({
   const router = useRouter();
 
   return (
-    <div className="w-full flex px-4 py-6 items-center justify-between ">
-      <div className="flex items-center ">
+    <div className="w-full flex px-4 py-4 items-center justify-between bg-background border-b border-border">
+      <div className="flex items-center">
         <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
           <SheetTrigger asChild>
             <div className="p-3 cursor-pointer hover:bg-secondary rounded-lg">
@@ -63,14 +63,14 @@ export default function ChatTopbar({
               {selectedDatabase.dbType}
             </span>
             @
-            <span className="text-gray-400">
+            <span className="text-muted-foreground">
               {selectedDatabase.host}:{selectedDatabase.port}/
               {selectedDatabase.database}
             </span>
             <span className="w-2 h-2 rounded-full bg-green-400 inline-block" />
           </div>
         ) : (
-          <div className="flex items-center gap-2 mr-2 py text-xs text-gray-400">
+          <div className="flex items-center gap-2 mr-2 py text-xs text-muted-foreground">
             No Database Connected
             <span className="w-2 h-2 rounded-full bg-gray-400 inline-block" />
           </div>
@@ -83,7 +83,7 @@ export default function ChatTopbar({
             router.push("/");
           }}
           variant="default"
-          className="rounded-full gap-2 bg-black text-primary-foreground hover:bg-black/90"
+          className="rounded-full gap-2 bg-primary text-primary-foreground hover:bg-primary/90"
         >
           New Chat
           <Plus className="w-4 h-4" />

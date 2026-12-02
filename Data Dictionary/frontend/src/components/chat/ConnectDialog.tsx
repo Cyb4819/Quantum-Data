@@ -93,12 +93,12 @@ export function AddDatabaseDialog() {
             password: formData.password,
             database: formData.database,
           }
-      : {
-          type: selectedDBType,
-          url: `jdbc:mysql://${formData.host}:${formData.port}/${formData.database}`,
-          username: formData.user,
-          password: formData.password,
-        };
+        : {
+            type: selectedDBType,
+            url: `jdbc:mysql://${formData.host}:${formData.port}/${formData.database}`,
+            username: formData.user,
+            password: formData.password,
+          };
 
     try {
       const response = await fetch("/api/db/connect", {
@@ -161,13 +161,16 @@ export function AddDatabaseDialog() {
         You can reuse this entire component in multiple places.
       */}
       <DialogTrigger asChild>
-        <Button className="rounded-full gap-2 flex text-xs" variant={"outline"}>
+        <Button
+          className="rounded-full gap-2 flex text-xs border-border hover:bg-accent"
+          variant={"outline"}
+        >
           Add Database
         </Button>
       </DialogTrigger>
 
       {/* The dialog content */}
-      <DialogContent className="sm:max-w-[600px]">
+      <DialogContent className="sm:max-w-[600px] bg-background text-foreground border-border">
         <DialogHeader>
           <DialogTitle>Connect a Database</DialogTitle>
           <DialogDescription>
@@ -178,7 +181,7 @@ export function AddDatabaseDialog() {
         {/* Main content area, styled as a 2-column layout */}
         <div className="flex flex-col md:flex-row gap-4">
           {/* Left column: icons and database names */}
-          <div className="md:w-1/2 border-r pr-4 space-y-2">
+          <div className="md:w-1/2 border-r border-border pr-4 space-y-2">
             {/* Postgres */}
             <Button
               variant={selectedDBType === "postgresql" ? "default" : "ghost"}
@@ -331,10 +334,10 @@ export function AddDatabaseDialog() {
           <div className="md:w-1/2 gap-2 p-4 flex flex-col justify-center">
             {connectionMessage ? (
               <div
-                className={`border rounded p-3 ${connectionMessage.includes("❌") || connectionMessage.includes("error") ? "bg-red-50 border-red-200" : "bg-green-50 border-green-200"}`}
+                className={`border rounded p-3 ${connectionMessage.includes("❌") || connectionMessage.includes("error") ? "bg-red-50 border-red-200 dark:bg-[#1e1e1e] dark:border-red-900" : "bg-green-50 border-green-200 dark:bg-[#1e1e1e] dark:border-green-900"}`}
               >
                 <p
-                  className={`text-sm font-semibold ${connectionMessage.includes("❌") || connectionMessage.includes("error") ? "text-red-700" : "text-green-700"}`}
+                  className={`text-sm font-semibold ${connectionMessage.includes("❌") || connectionMessage.includes("error") ? "text-red-700 dark:text-red-400" : "text-green-700 dark:text-green-400"}`}
                 >
                   {connectionMessage}
                 </p>
@@ -365,7 +368,7 @@ export function AddDatabaseDialog() {
                       value={formData.host}
                       onChange={handleInputChange}
                       placeholder="localhost"
-                      className="text-xs mt-1"
+                      className="text-xs mt-1 bg-background text-foreground border-border placeholder:text-muted-foreground"
                     />
                   </div>
                   <div>
@@ -375,7 +378,7 @@ export function AddDatabaseDialog() {
                       value={formData.port}
                       onChange={handleInputChange}
                       placeholder="3306"
-                      className="text-xs mt-1"
+                      className="text-xs mt-1 bg-background text-foreground border-border placeholder:text-muted-foreground"
                     />
                   </div>
                   <div>
@@ -385,7 +388,7 @@ export function AddDatabaseDialog() {
                       value={formData.user}
                       onChange={handleInputChange}
                       placeholder="root"
-                      className="text-xs mt-1"
+                      className="text-xs mt-1 bg-background text-foreground border-border placeholder:text-muted-foreground"
                     />
                   </div>
                   <div>
@@ -396,17 +399,19 @@ export function AddDatabaseDialog() {
                       value={formData.password}
                       onChange={handleInputChange}
                       placeholder="password"
-                      className="text-xs mt-1"
+                      className="text-xs mt-1 bg-background text-foreground border-border placeholder:text-muted-foreground"
                     />
                   </div>
                   <div>
-                    <label className="text-xs font-semibold">Database (optional)</label>
+                    <label className="text-xs font-semibold">
+                      Database (optional)
+                    </label>
                     <Input
                       name="database"
                       value={formData.database}
                       onChange={handleInputChange}
                       placeholder="bikestore"
-                      className="text-xs mt-1"
+                      className="text-xs mt-1 bg-background text-foreground border-border placeholder:text-muted-foreground"
                     />
                   </div>
                 </div>
@@ -415,15 +420,19 @@ export function AddDatabaseDialog() {
               <>
                 <h2 className="text-sm font-bold">PostgreSQL Connection</h2>
                 <div className="space-y-3">
-                  {(["host", "port", "user", "password", "database"] as const).map((field) => (
+                  {(
+                    ["host", "port", "user", "password", "database"] as const
+                  ).map((field) => (
                     <div key={field}>
-                      <label className="text-xs font-semibold capitalize">{field}</label>
+                      <label className="text-xs font-semibold capitalize">
+                        {field}
+                      </label>
                       <Input
                         name={field}
                         type={field === "password" ? "password" : "text"}
                         value={formData[field]}
                         onChange={handleInputChange}
-                        className="text-xs mt-1"
+                        className="text-xs mt-1 bg-background text-foreground border-border placeholder:text-muted-foreground"
                       />
                     </div>
                   ))}
@@ -440,11 +449,12 @@ export function AddDatabaseDialog() {
                       value={formData.database}
                       onChange={handleInputChange}
                       placeholder="Quantum-Data"
-                      className="text-xs mt-1"
+                      className="text-xs mt-1 bg-background text-foreground border-border placeholder:text-muted-foreground"
                     />
                   </div>
                   <p className="text-xs text-muted-foreground">
-                    Uses the configured MONGODB_URI from the backend environment.
+                    Uses the configured MONGODB_URI from the backend
+                    environment.
                   </p>
                 </div>
               </>
@@ -467,7 +477,9 @@ export function AddDatabaseDialog() {
           <Button variant="outline" onClick={() => onOpenChange(false)}>
             Close
           </Button>
-          {(selectedDBType === "mysql" || selectedDBType === "mongodb" || selectedDBType === "postgresql") && (
+          {(selectedDBType === "mysql" ||
+            selectedDBType === "mongodb" ||
+            selectedDBType === "postgresql") && (
             <Button onClick={handleConnect} disabled={isConnecting}>
               {isConnecting ? "Testing..." : "Connect Database"}
             </Button>

@@ -21,12 +21,6 @@ class Settings(BaseSettings):
     POSTGRES_PASSWORD: Optional[str] = None
     POSTGRES_DB: Optional[str] = None
 
-    MYSQL_HOST: Optional[str] = None
-    MYSQL_PORT: Optional[int] = 3306
-    MYSQL_USER: Optional[str] = None
-    MYSQL_PASSWORD: Optional[str] = None
-    MYSQL_DB: Optional[str] = None
-
     GROQ_API_KEY: Optional[str] = None
     MODEL_NAME: str = "openai/gpt-oss-20b"
 

@@ -6,7 +6,12 @@ import {
   ModuleRegistry,
   ClientSideRowModelModule,
   PaginationModule,
+  themeQuartz,
+  colorSchemeDark,
+  colorSchemeLight,
 } from "ag-grid-community";
+import { useTheme } from "next-themes";
+import { useMemo } from "react";
 
 ModuleRegistry.registerModules([ClientSideRowModelModule, PaginationModule]);
 
@@ -15,28 +20,43 @@ interface QueryResultTableProps {
 }
 
 export default function QueryResultTable({ results }: QueryResultTableProps) {
-  if (!results || results.length === 0) {
+  const { resolvedTheme } = useTheme();
+  const theme = useMemo(
+    () =>
+      themeQuartz.withPart(
+        resolvedTheme === "dark" ? colorSchemeDark : colorSchemeLight,
+      ),
+    [resolvedTheme],
+  );
+  const columnDefs = useMemo<ColDef[]>(
+    () =>
+      Object.keys(results?.[0] ?? {}).map((key) => ({
+        field: key,
+        headerName: key
+          .replace(/_/g, " ")
+          .replace(/\b\w/g, (c) => c.toUpperCase()),
+      })),
+    [results],
+  );
+
+  if (!results?.length) {
     return null;
   }
 
-  const columns: ColDef[] = Object.keys(results[0]).map((key) => ({
-    field: key,
-    headerName: key.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()),
-    sortable: true,
-    filter: true,
-    resizable: true,
-  }));
-
   return (
-    <div>
-      <AgGridReact
-        rowData={results}
-        columnDefs={columns}
-        domLayout="autoHeight"
-        pagination={true}
-        paginationPageSize={10}
-        animateRows={true}
-      />
-    </div>
+    <AgGridReact
+      key={resolvedTheme}
+      rowData={results}
+      columnDefs={columnDefs}
+      defaultColDef={{
+        sortable: true,
+        filter: true,
+        resizable: true,
+      }}
+      domLayout="autoHeight"
+      pagination={true}
+      paginationPageSize={10}
+      theme={theme}
+    />
   );
 }

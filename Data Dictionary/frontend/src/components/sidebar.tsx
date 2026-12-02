@@ -8,19 +8,20 @@ import { MoreHorizontal, Plus, Trash2 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Suspense } from "react";
+import { Suspense, useEffect } from "react";
 import {
-	Dialog,
-	DialogContent,
-	DialogDescription,
-	DialogHeader,
-	DialogTitle,
-	DialogTrigger,
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
 } from "./ui/dialog";
 import {
-	DropdownMenu,
-	DropdownMenuContent,
-	DropdownMenuTrigger,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuTrigger,
 } from "./ui/dropdown-menu";
 import UserSettings from "./user-settings";
 
@@ -41,34 +42,39 @@ export function Sidebar({
   closeSidebar,
 }: SidebarProps) {
   const router = useRouter();
-
   const chats = useChatStore((state) => state.chats);
   const handleDelete = useChatStore((state) => state.handleDelete);
+
+  useEffect(() => {
+    if (Object.keys(chats ?? {}).length === 0) {
+      router.replace("/");
+
+      return;
+    }
+    if (chatId && !chats?.[chatId]) {
+      router.replace("/");
+    }
+  }, [chats, chatId, router]);
 
   return (
     <div
       data-collapsed={isCollapsed}
-      className="relative justify-between group flex flex-col h-full gap-4 p-2 data-[collapsed=true]:p-2 "
+      className="relative justify-between group flex flex-col h-full gap-4 p-2 bg-background text-foreground data-[collapsed=true]:p-2"
     >
       <div className=" flex flex-col justify-between p-2 max-h-fit overflow-y-auto">
         <Button
-					variant="outline"
+          variant="outline"
           onClick={() => {
             router.push("/");
             if (closeSidebar) {
               closeSidebar();
             }
           }}
-          className="flex justify-between w-full h-14 text-sm xl:text-lg font-normal items-center "
+          className="flex justify-between w-full h-14 text-sm xl:text-lg font-normal items-center bg-card border-border hover:bg-accent"
         >
           <div className="flex p-2 gap-3 items-center ">
             {!isCollapsed && !isMobile && (
-              <Image
-                src="/blue_logo.svg"
-                alt="AI"
-                width={28}
-                height={28}
-              />
+              <Image src="/blue_logo.svg" alt="AI" width={28} height={28} />
             )}
             New chat
           </div>
@@ -83,7 +89,7 @@ export function Sidebar({
                 .sort(
                   ([, a], [, b]) =>
                     new Date(b.createdAt).getTime() -
-                    new Date(a.createdAt).getTime()
+                    new Date(a.createdAt).getTime(),
                 )
                 .map(([id, chat]) => (
                   <Link
@@ -95,7 +101,7 @@ export function Sidebar({
                           id === chatId,
                         [buttonVariants({ variant: "ghost" })]: id !== chatId,
                       },
-                      "flex justify-between w-full h-14 text-base font-normal items-center "
+                      "flex justify-between w-full h-14 text-base font-normal items-center text-foreground hover:bg-accent",
                     )}
                   >
                     <div className="flex gap-3 items-center truncate">
@@ -117,7 +123,7 @@ export function Sidebar({
                           <MoreHorizontal size={15} className="shrink-0" />
                         </Button>
                       </DropdownMenuTrigger>
-                      <DropdownMenuContent className=" ">
+                      <DropdownMenuContent className="bg-card border-border text-foreground">
                         <Dialog>
                           <DialogTrigger asChild>
                             <Button
@@ -129,7 +135,7 @@ export function Sidebar({
                               Delete chat
                             </Button>
                           </DialogTrigger>
-                          <DialogContent>
+                          <DialogContent className="bg-card border-border text-foreground">
                             <DialogHeader className="space-y-4">
                               <DialogTitle>Delete chat?</DialogTitle>
                               <DialogDescription>
@@ -137,13 +143,14 @@ export function Sidebar({
                                 action cannot be undone.
                               </DialogDescription>
                               <div className="flex justify-end gap-2">
-                                <Button variant="outline">Cancel</Button>
+                                <DialogClose asChild>
+                                  <Button variant="outline">Cancel</Button>
+                                </DialogClose>
                                 <Button
                                   variant="destructive"
                                   onClick={(e) => {
                                     e.stopPropagation();
                                     handleDelete(id);
-                                    router.push("/");
                                   }}
                                 >
                                   Delete
@@ -160,7 +167,7 @@ export function Sidebar({
         </div>
       </div>
 
-      <div className="justify-end px-2 py-2 w-full border-t">
+      <div className="justify-end px-2 py-2 w-full border-t border-border">
         <UserSettings />
       </div>
     </div>

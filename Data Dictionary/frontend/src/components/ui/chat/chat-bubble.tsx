@@ -6,28 +6,26 @@ import { Button, ButtonProps } from "../button";
 import MessageLoading from "./message-loading";
 
 // ChatBubble
-const chatBubbleVariant = cva(
-  "flex gap-2 w-full items-start relative group",
-  {
-    variants: {
-      variant: {
-        received: "self-start",
-        sent: "self-end flex-row-reverse",
-      },
-      layout: {
-        default: "",
-        ai: "max-w-full w-full items-center",
-      },
+const chatBubbleVariant = cva("flex gap-2 w-full items-start relative group", {
+  variants: {
+    variant: {
+      received: "self-start",
+      sent: "self-end flex-row-reverse",
     },
-    defaultVariants: {
-      variant: "received",
-      layout: "default",
+    layout: {
+      default: "",
+      ai: "max-w-full w-full items-center",
     },
-  }
-);
+  },
+  defaultVariants: {
+    variant: "received",
+    layout: "default",
+  },
+});
 
 interface ChatBubbleProps
-  extends React.HTMLAttributes<HTMLDivElement>,
+  extends
+    React.HTMLAttributes<HTMLDivElement>,
     VariantProps<typeof chatBubbleVariant> {}
 
 const ChatBubble = React.forwardRef<HTMLDivElement, ChatBubbleProps>(
@@ -35,7 +33,7 @@ const ChatBubble = React.forwardRef<HTMLDivElement, ChatBubbleProps>(
     <div
       className={cn(
         chatBubbleVariant({ variant, layout, className }),
-        "relative group"
+        "relative group",
       )}
       ref={ref}
       {...props}
@@ -46,10 +44,10 @@ const ChatBubble = React.forwardRef<HTMLDivElement, ChatBubbleProps>(
               variant,
               layout,
             } as React.ComponentProps<typeof child.type>)
-          : child
+          : child,
       )}
     </div>
-  )
+  ),
 );
 ChatBubble.displayName = "ChatBubble";
 
@@ -83,15 +81,15 @@ const ChatBubbleAvatar: React.FC<ChatBubbleAvatarProps> = ({
 
 // ChatBubbleMessage
 const chatBubbleMessageVariants = cva("p-3 px-6", {
-    variants: {
+  variants: {
     variant: {
       received:
-        "glass-card border border-white/10 text-secondary-foreground rounded-2xl py-2",
-      sent: "glass-card border border-white/10 text-secondary-foreground rounded-3xl",
+        "bg-transparent border border-white/10 text-neutral-100 rounded-2xl py-2",
+      sent: "bg-transparent border border-white/10 text-neutral-100 rounded-3xl",
     },
     layout: {
       default: "",
-      ai: "border-t w-full rounded-none bg-transparent",
+      ai: "w-full rounded-none border-0 bg-transparent p-3 px-6",
     },
   },
   defaultVariants: {
@@ -101,7 +99,8 @@ const chatBubbleMessageVariants = cva("p-3 px-6", {
 });
 
 interface ChatBubbleMessageProps
-  extends React.HTMLAttributes<HTMLDivElement>,
+  extends
+    React.HTMLAttributes<HTMLDivElement>,
     VariantProps<typeof chatBubbleMessageVariants> {
   isLoading?: boolean;
 }
@@ -112,12 +111,12 @@ const ChatBubbleMessage = React.forwardRef<
 >(
   (
     { className, variant, layout, isLoading = false, children, ...props },
-    ref
+    ref,
   ) => (
     <div
       className={cn(
         chatBubbleMessageVariants({ variant, layout, className }),
-        "break-words max-w-full whitespace-pre-wrap"
+        "break-words max-w-full whitespace-pre-wrap",
       )}
       ref={ref}
       {...props}
@@ -130,13 +129,12 @@ const ChatBubbleMessage = React.forwardRef<
         children
       )}
     </div>
-  )
+  ),
 );
 ChatBubbleMessage.displayName = "ChatBubbleMessage";
 
 // ChatBubbleTimestamp
-interface ChatBubbleTimestampProps
-  extends React.HTMLAttributes<HTMLDivElement> {
+interface ChatBubbleTimestampProps extends React.HTMLAttributes<HTMLDivElement> {
   timestamp: string;
 }
 
@@ -145,7 +143,10 @@ const ChatBubbleTimestamp: React.FC<ChatBubbleTimestampProps> = ({
   className,
   ...props
 }) => (
-  <div className={cn("text-xs mt-2 text-right", className)} {...props}>
+  <div
+    className={cn("text-xs mt-2 text-right text-neutral-500", className)}
+    {...props}
+  >
     {timestamp}
   </div>
 );
@@ -174,8 +175,7 @@ const ChatBubbleAction: React.FC<ChatBubbleActionProps> = ({
   </Button>
 );
 
-interface ChatBubbleActionWrapperProps
-  extends React.HTMLAttributes<HTMLDivElement> {
+interface ChatBubbleActionWrapperProps extends React.HTMLAttributes<HTMLDivElement> {
   variant?: "sent" | "received";
   className?: string;
 }
@@ -191,7 +191,7 @@ const ChatBubbleActionWrapper = React.forwardRef<
       variant === "sent"
         ? "-left-1 -translate-x-full flex-row-reverse"
         : "-right-1 translate-x-full",
-      className
+      className,
     )}
     {...props}
   >
@@ -201,9 +201,12 @@ const ChatBubbleActionWrapper = React.forwardRef<
 ChatBubbleActionWrapper.displayName = "ChatBubbleActionWrapper";
 
 export {
-	ChatBubble, ChatBubbleAction,
-	ChatBubbleActionWrapper, ChatBubbleAvatar,
-	ChatBubbleMessage, chatBubbleMessageVariants, ChatBubbleTimestamp,
-	chatBubbleVariant
+  ChatBubble,
+  ChatBubbleAction,
+  ChatBubbleActionWrapper,
+  ChatBubbleAvatar,
+  ChatBubbleMessage,
+  chatBubbleMessageVariants,
+  ChatBubbleTimestamp,
+  chatBubbleVariant,
 };
-

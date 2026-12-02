@@ -36,7 +36,7 @@ class DatabaseConnectionRequest(BaseModel):
 
     @validator("db_type")
     def validate_db_type(cls, v):
-        allowed = ["postgresql", "mysql", "snowflake", "sqlserver"]
+        allowed = ["postgresql", "snowflake", "sqlserver"]
         if v.lower() not in allowed:
             raise ValueError(f"db_type must be one of {allowed}")
         return v.lower()

@@ -48,16 +48,6 @@ async def extract_with_connection(request, conn_req: DatabaseConnectionRequest):
             from app.connectors.postgresql import PostgresConnector
 
             connector = PostgresConnector(dsn=conn_req.database)
-        elif conn_req.db_type == "mysql":
-            from app.connectors.mysql import MySQLConnector
-
-            connector = MySQLConnector(
-                host=conn_req.host,
-                port=conn_req.port,
-                user=conn_req.user,
-                password=conn_req.password,
-                database=conn_req.database,
-            )
         else:
             raise ValueError(f"Unsupported database type: {conn_req.db_type}")
 
